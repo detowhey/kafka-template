@@ -19,6 +19,8 @@ repositories {
 ext {
 	springCloudVersion = "2025.0.3"
 	apacheLang3Version = "3.20.0"
+	dataFakerVersion = '3.0.0'
+	mongoJavaServerVersion = '1.47.0'
 }
 
 dependencies {
@@ -28,11 +30,16 @@ dependencies {
 	implementation 'org.springframework.cloud:spring-cloud-starter'
 	implementation 'org.springframework.cloud:spring-cloud-stream'
 	implementation 'org.springframework.cloud:spring-cloud-starter-stream-kafka'
+	implementation "org.apache.commons:commons-lang3:$apacheLang3Version"
+
 	developmentOnly 'org.springframework.boot:spring-boot-devtools'
 	developmentOnly 'org.springframework.boot:spring-boot-docker-compose'
+
 	testImplementation 'org.springframework.boot:spring-boot-starter-test'
 	testImplementation 'org.springframework.cloud:spring-cloud-stream-test-binder'
-	implementation "org.apache.commons:commons-lang3:$apacheLang3Version"
+	testImplementation 'org.springframework.kafka:spring-kafka-test'
+	testImplementation "net.datafaker:datafaker:$dataFakerVersion"
+	testImplementation "de.bwaldvogel:mongo-java-server:$mongoJavaServerVersion"
 	testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
 }
 
@@ -43,5 +50,6 @@ dependencyManagement {
 }
 
 test {
+	systemProperty 'spring.profiles.active', 'test'
 	useJUnitPlatform()
 }

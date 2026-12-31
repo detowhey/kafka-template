@@ -1,0 +1,53 @@
+spring:
+  kafka:
+    producer:
+      properties:
+        interceptor.classes: br.dev.detowhey.kafka_template.configuration.DlqProducerInterceptor
+        application.name: person-service
+
+  data:
+    mongodb:
+      uri: mongodb://root:secret@localhost:27017/persondatabase?authSource=admin
+
+  cloud:
+    function:
+      definition: processPerson;processPersonDlq;validateNumber
+
+    stream:
+      bindings:
+        processPerson-in-0:
+          destination: register-person
+          group: ${spring.application.name}
+          content-type: application/json
+
+        processPerson-out-0:
+          destination: register-person-publisher
+          content-type: application/json
+
+        processPersonDlq-in-0:
+          destination: register-person-dlq
+          group: ${spring.application.name}
+          content-type: application/json
+
+        validateNumber-in-0:
+          destination: validate-number
+          group: ${spring.application.name}
+          content-type: application/json
+
+      kafka:
+        binder:
+          brokers:
+            - localhost:9092
+
+        bindings:
+          processPerson-in-0:
+            consumer:
+              enableDlq: true
+              dlqName: register-person-dlq
+              autoCommitOnError: true
+
+          validateNumber-in-0:
+            consumer:
+              enableDlq: true
+              dlqName: register-person-dlq
+              autoCommitOnError: true

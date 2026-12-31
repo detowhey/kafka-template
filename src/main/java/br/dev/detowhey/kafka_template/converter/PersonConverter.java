@@ -4,8 +4,6 @@ import br.dev.detowhey.kafka_template.dto.PersonDTO;
 import br.dev.detowhey.kafka_template.dto.PersonProcessedDTO;
 import br.dev.detowhey.kafka_template.model.Person;
 
-import java.time.LocalDateTime;
-
 public class PersonConverter {
 
     private PersonConverter() {
@@ -15,7 +13,6 @@ public class PersonConverter {
         return Person.builder()
                 .withAge(dto.age())
                 .withName(dto.name())
-                .withCreatedAt(LocalDateTime.now())
                 .build();
     }
 

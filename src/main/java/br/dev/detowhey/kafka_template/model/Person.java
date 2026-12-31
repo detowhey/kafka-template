@@ -1,5 +1,6 @@
 package br.dev.detowhey.kafka_template.model;
 
+import org.springframework.data.annotation.CreatedDate;
 import org.springframework.data.annotation.Id;
 
 import java.time.LocalDateTime;
@@ -9,6 +10,7 @@ public record Person(
         String id,
         String name,
         Integer age,
+        @CreatedDate
         LocalDateTime createdAt
 ) {
     public static Builder builder() {
@@ -20,7 +22,7 @@ public record Person(
                 .withId(this.id)
                 .withName(this.name)
                 .withAge(this.age)
-                .withCreatedAt(createdAt);
+                .withCreatedAt(this.createdAt);
     }
 
     public static class Builder {

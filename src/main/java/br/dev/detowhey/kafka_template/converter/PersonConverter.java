@@ -15,7 +15,6 @@ public class PersonConverter {
         return Person.builder()
                 .withAge(dto.age())
                 .withName(dto.name())
-                .withCreatedAt(LocalDateTime.now())
                 .build();
     }
 

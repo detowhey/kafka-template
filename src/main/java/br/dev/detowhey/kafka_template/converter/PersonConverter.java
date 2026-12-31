@@ -4,8 +4,6 @@ import br.dev.detowhey.kafka_template.dto.PersonDTO;
 import br.dev.detowhey.kafka_template.dto.PersonProcessedDTO;
 import br.dev.detowhey.kafka_template.model.Person;
 
-import java.time.LocalDateTime;
-
 public class PersonConverter {
 
     private PersonConverter() {
